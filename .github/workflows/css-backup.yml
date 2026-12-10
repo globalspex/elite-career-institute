@@ -17,7 +17,7 @@ jobs:
 
       - name: Download live CSS
         env:
-          CSS_URL: https://gxtesting.com/smith/wp-content/themes/globalspex/style.css
+          CSS_URL: https://gxtesting.com/elite/wp-content/themes/globalspex/style.css
         run: |
           mkdir -p backups
           curl -fsSL "$CSS_URL?v=$(date +%s)" -o /tmp/style.css
