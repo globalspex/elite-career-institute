@@ -1,0 +1,25 @@
+name: CSS backup
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download live CSS
+        env:
+          CSS_URL: https://gxtesting.com/elite/wp-content/themes/globalspex/style.css
+        run: |
+          mkdir -p backups
+          curl -fsSL "$CSS_URL?v=$(date +%s)" -o /tmp/style.css
+          grep -q "Theme Name" /tmp/style.css
+          cp /tmp/style.css backups/style.css
+      - name: Save if changed
+        run: |
+          git config user.name "css-backup"
+          git config user.email "actions@github.com"
+          git add backups/style.css
+          git diff --cached --quiet || git commit -m "CSS backup $(date '+%F %H:%M') UTC"
+          git push
